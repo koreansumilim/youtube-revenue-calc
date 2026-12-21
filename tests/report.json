@@ -1,0 +1,404 @@
+{
+  "generated_at": "2026-12-22T04:36:57.455839+09:00",
+  "today": "2026-12-22",
+  "deploy_url": "https://koreansumilim.github.io/youtube-revenue-calc/",
+  "passed": 63,
+  "failed": 0,
+  "total": 63,
+  "metrics": {
+    "desktop_landing": {
+      "docScrollWidth": 1280,
+      "innerWidth": 1280,
+      "offenders": []
+    },
+    "mobile_landing": {
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "offenders": []
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "external_requests": [],
+    "failed_requests": []
+  },
+  "results": [
+    {
+      "id": "static.root",
+      "name": "index.html HTTP 200 text/html",
+      "ok": true,
+      "detail": "200 text/html 46133b"
+    },
+    {
+      "id": "static.styles.css",
+      "name": "styles.css HTTP 200 (css)",
+      "ok": true,
+      "detail": "200 text/css 19113b"
+    },
+    {
+      "id": "static.app.js",
+      "name": "app.js HTTP 200 (javascript)",
+      "ok": true,
+      "detail": "200 text/javascript 17372b"
+    },
+    {
+      "id": "static.config.js",
+      "name": "config.js HTTP 200 (javascript)",
+      "ok": true,
+      "detail": "200 text/javascript 2116b"
+    },
+    {
+      "id": "static.robots.txt",
+      "name": "robots.txt HTTP 200 (text/plain)",
+      "ok": true,
+      "detail": "200 text/plain 98b"
+    },
+    {
+      "id": "static.sitemap.xml",
+      "name": "sitemap.xml HTTP 200 (xml)",
+      "ok": true,
+      "detail": "200 text/xml 296b"
+    },
+    {
+      "id": "static.nojekyll",
+      "name": ".nojekyll empty file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.robots",
+      "name": "robots.txt Allow + Sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.sitemap",
+      "name": "sitemap.xml loc = deploy URL · lastmod 2026-12-22",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.title",
+      "name": "title: YouTube Revenue Calculator (2027) — AdSense, Shorts, Sponsors & Membership Income",
+      "ok": true,
+      "detail": "YouTube Revenue Calculator (2027) — AdSense, Shorts, Sponsors & Membership Income"
+    },
+    {
+      "id": "seo.description",
+      "name": "description: 55%·45%·70%·Feb 1, 2027·10M qualified views·median RPM",
+      "ok": true,
+      "detail": "365자"
+    },
+    {
+      "id": "seo.canonical",
+      "name": "canonical = deploy URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.og",
+      "name": "OG title/description/url/image/type/locale en_US",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.twitter",
+      "name": "twitter summary_large_image card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.verify_meta",
+      "name": "google-site-verification meta tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.lang",
+      "name": "html lang=en + robots index,follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.jsonld.faq",
+      "name": "JSON-LD FAQPage 10 questions",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "id": "seo.jsonld.app",
+      "name": "JSON-LD WebApplication + free offer + inLanguage en",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.faq_match",
+      "name": "Visible FAQ 10 questions ↔ JSON-LD questions exact match",
+      "ok": true,
+      "detail": "10 vs 10"
+    },
+    {
+      "id": "content.no_coupang",
+      "name": "English tool: no Coupang banner anywhere in HTML/config",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "policy.constants",
+      "name": "POLICY: 55% long-form · 45% Shorts · 70% fan funding · Shorts 10M/90d rule from 2027-02-01",
+      "ok": true,
+      "detail": "0.55/0.45/0.7"
+    },
+    {
+      "id": "policy.niches",
+      "name": "니치 벤치마크 12행(전체 중위 $2.30 · Education $10.22 · Gaming $2.05 · Business $2.01)",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "id": "policy.ypp",
+      "name": "YPP: fan funding 500 subs/3,000h/3M Shorts · ads 1,000 subs/4,000h/10M Shorts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "engine.cases",
+      "name": "calcYouTube 독립 Python 대조 12케이스",
+      "ok": true,
+      "detail": "12/12 "
+    },
+    {
+      "id": "dom.default_total",
+      "name": "기본값 → $1,762.65/month · $21,151.80/year · blended RPM $4.41",
+      "ok": true,
+      "detail": "$1,762.65/month / $21,151.80 / $4.41"
+    },
+    {
+      "id": "dom.default_parts",
+      "name": "구성: long-form $230.00 · Shorts $30.00 · sponsors $1,200.00 · members $174.65 · fan funding $28.00 · other $100.00",
+      "ok": true,
+      "detail": "$230.00 $30.00 $174.65"
+    },
+    {
+      "id": "dom.default_shares",
+      "name": "비중: long-form 13% · sponsors 68.1% · members 9.9% · shorts 1.7% · fan 1.6% · other 5.7%",
+      "ok": true,
+      "detail": "13% 68.1% 9.9%"
+    },
+    {
+      "id": "dom.default_gross",
+      "name": "gross ad spend before 55% share ≈ $418.18 · members pay $249.50",
+      "ok": true,
+      "detail": "$418.18 / $249.50"
+    },
+    {
+      "id": "dom.default_milestone",
+      "name": "views for $1,000/mo at this mix ≈ 226,931 views/month",
+      "ok": true,
+      "detail": "≈ 226,931 total views / month"
+    },
+    {
+      "id": "dom.default_bars",
+      "name": "수익 구성 바 6개 렌더(각 width > 0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.default_note",
+      "name": "세금 미반영·70% 적용 안내 문구",
+      "ok": true,
+      "detail": "Estimates only — taxes are not deducted. Long-form ads assume YouTube's 55% share is already inside your RPM; memberships and Super Chat apply YouTube's 70% share to the gross amounts you enter."
+    },
+    {
+      "id": "dom.views_500k",
+      "name": "long-form 50만 뷰 → $1,150.00 · 합계 $2,682.65 · blended RPM $6.71",
+      "ok": true,
+      "detail": "$1,150.00 / $2,682.65/month / $3.35"
+    },
+    {
+      "id": "dom.range_follows_number",
+      "name": "숫자 입력 → 슬라이더 동기화(500000)",
+      "ok": true,
+      "detail": "500000"
+    },
+    {
+      "id": "dom.niche_education",
+      "name": "니치 Education 선택 → RPM 10.22 · long-form $5,110.00 · 합계 $6,642.65",
+      "ok": true,
+      "detail": "10.22 / $5,110.00 / $6,642.65/month"
+    },
+    {
+      "id": "dom.custom_rpm",
+      "name": "RPM 직접 입력 → 니치 select 'custom' 전환 · long-form $1,750.00",
+      "ok": true,
+      "detail": "custom / $1,750.00"
+    },
+    {
+      "id": "dom.slider_input",
+      "name": "Shorts 슬라이더 1,000,000 이동 → 숫자 1000000 · Shorts $100.00",
+      "ok": true,
+      "detail": "1000000 / $100.00"
+    },
+    {
+      "id": "dom.superchat_70",
+      "name": "Super Chat $100 → 70% 적용 $70.00",
+      "ok": true,
+      "detail": "$70.00"
+    },
+    {
+      "id": "dom.members_70",
+      "name": "멤버 100명 × $9.99 → gross $999.00 · 70% $699.30",
+      "ok": true,
+      "detail": "$999.00 / $699.30"
+    },
+    {
+      "id": "dom.sponsors",
+      "name": "브랜드 딜 2건 × $1,500 → $3,000.00",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.reset",
+      "name": "Reset → 기본 $1,762.65 · RPM 2.3 · niche median",
+      "ok": true,
+      "detail": "$1,762.65/month / 2.3 / median"
+    },
+    {
+      "id": "dom.zero",
+      "name": "모든 수입 0 → $0.00 · milestone '—' · 오류 없음",
+      "ok": true,
+      "detail": "$0.00/month / —"
+    },
+    {
+      "id": "dom.copy_result",
+      "name": "Copy result → TubeLedger·Monthly $1,762.65·Yearly $21,151.80·Blended RPM",
+      "ok": true,
+      "detail": "TubeLedger — YouTube Revenue Calculator | Monthly: $1,762.65 · Yearly: $21,151.80 · Blended RPM: $4.41 | Long-form: $230.00 · Shorts: $30.00 · Sponsors: $1,200.00 | M"
+    },
+    {
+      "id": "dom.copy_link",
+      "name": "Copy link → lv=250000·lr=2.3 포함",
+      "ok": true,
+      "detail": "00&lr=2.3&sv=300000&sr=0.1&dc=1&dr=1200&mm=50&mp=4.99&sc=40&ot=100?lv=250000&lr=2.3&sv=300000&sr=0.1&dc=1&dr=1200&mm=50&mp=4.99&sc=40&ot=100"
+    },
+    {
+      "id": "dom.query_restore",
+      "name": "쿼리 복원 → 합계·연간·blended RPM 독립 모델 일치",
+      "ok": true,
+      "detail": "$6,719.30/month vs $6,719.30 · $4.48 vs $4.48"
+    },
+    {
+      "id": "content.shares",
+      "name": "수익 배분 섹션: 55%/45%/70% · February 1, 2027 · 10 million qualified Shorts views · 90 days",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "content.benchmarks",
+      "name": "RPM 벤치마크 표: Education $10.22 · Gaming $2.05 · all-niche $2.30 · 300 channels",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "id": "promo.default",
+      "name": "기본: 추천 카드 노출(ShopWidget Pack $12) · CTA gumroad/shop-widgets-pack · rel noopener sponsored · _blank",
+      "ok": true,
+      "detail": "https://standby76.gumroad.com/l/shop-widgets-pack"
+    },
+    {
+      "id": "promo.copy",
+      "name": "추천 카드: Creator side toolkit · ShopWidget Pack · $12 · 5 widgets · Shopify",
+      "ok": true,
+      "detail": "💡 Creator side toolkit | Turn your audience into customers — put a storefront next to your channel |  | ShopWidget Pack — 5 plug-and-play storefront widgets (fl"
+    },
+    {
+      "id": "promo.position",
+      "name": "추천 카드가 결과 카드 하단에 배치(겹침 없음)",
+      "ok": true,
+      "detail": "result bottom=1560 promo y=1578"
+    },
+    {
+      "id": "promo.config",
+      "name": "config.js promoCard enabled:true · url shop-widgets-pack · 쿠팡 문자열 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "layout.desktop.landing",
+      "name": "desktop initial view horizontal scroll 0 (1280px)",
+      "ok": true,
+      "detail": "scrollWidth=1280 / inner=1280 / offenders=0"
+    },
+    {
+      "id": "layout.desktop.faq_open",
+      "name": "desktop all FAQ open horizontal scroll 0",
+      "ok": true,
+      "detail": "scrollWidth=1280 / offenders=0"
+    },
+    {
+      "id": "layout.mobile.landing",
+      "name": "mobile initial view horizontal scroll 0 (390px)",
+      "ok": true,
+      "detail": "scrollWidth=390 / inner=390 / offenders=0"
+    },
+    {
+      "id": "layout.mobile.faq_open",
+      "name": "mobile all FAQ open horizontal scroll 0",
+      "ok": true,
+      "detail": "scrollWidth=390 / offenders=0"
+    },
+    {
+      "id": "layout.mobile.best",
+      "name": "모바일 기본 결과 $1,762.65",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "layout.mobile.result_overflow",
+      "name": "모바일 결과·추천 카드 후 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=390 / offenders=0"
+    },
+    {
+      "id": "layout.mobile.tap_target",
+      "name": "모바일 Calculate 버튼 높이 44px 이상",
+      "ok": true,
+      "detail": "46px"
+    },
+    {
+      "id": "promo.toggle_off",
+      "name": "config.js promoCard.enabled=false → 추천 카드 hidden · data-slot-state off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "runtime.console",
+      "name": "Console errors 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "runtime.pageerror",
+      "name": "Page errors 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "runtime.external",
+      "name": "External network requests 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "runtime.failed",
+      "name": "Failed resource loads 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "preview.og",
+      "name": "OG image previews/og.png generated (1200×630)",
+      "ok": true,
+      "detail": "127720b"
+    }
+  ]
+}

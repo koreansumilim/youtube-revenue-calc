@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EEF4FC">
+  <title>YouTube Revenue Calculator (2027) — AdSense, Shorts, Sponsors &amp; Membership Income</title>
+  <meta name="description" content="Free YouTube revenue calculator. Estimate monthly and yearly income from long-form AdSense (55% creator share), Shorts (45% of Creator Pool), channel memberships and Super Chat/Thanks (70%), sponsorships and affiliate income. Uses 2027 revenue-share rates, the Feb 1, 2027 Shorts eligibility rule (10M qualified views in 90 days) and median RPM benchmarks by niche.">
+  <meta name="keywords" content="youtube revenue calculator, youtube income calculator, youtube adsense calculator, youtube shorts earnings calculator, youtube rpm calculator, youtube cpm vs rpm, youtube creator revenue share 2027, youtube memberships super chat 70%, youtube sponsorship calculator, youtube shorts 10 million views rule, how much do youtubers make">
+  <meta name="author" content="TubeLedger">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/youtube-revenue-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TubeLedger — YouTube Revenue Calculator">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="YouTube Revenue Calculator (2027) — AdSense, Shorts, Sponsors &amp; Membership Income">
+  <meta property="og:description" content="Estimate your monthly YouTube income from long-form ads, Shorts, sponsorships, memberships and Super Chat — with 2027 revenue-share rates and real RPM benchmarks.">
+  <meta property="og:url" content="https://koreansumilim.github.io/youtube-revenue-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/youtube-revenue-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TubeLedger — YouTube Revenue Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YouTube Revenue Calculator (2027) — TubeLedger">
+  <meta name="twitter:description" content="Long-form ads 55%, Shorts 45%, memberships and Super Chat 70% — see what your channel actually earns per month.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/youtube-revenue-calc/previews/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F6F66'/%3E%3Cpath d='M25 20l19 12-19 12z' fill='%23FFF3D6'/%3E%3Ccircle cx='48' cy='48' r='9' fill='%23F0B44C'/%3E%3Cpath d='M48 43.5v9M44.5 48h7' stroke='%231F6F66' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does YouTube pay creators in 2027?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "YouTube pays 55% of net revenue from ads on the Watch Page for long-form videos (Watch Page Monetization Module), 45% of the revenue allocated to your Shorts from the Creator Pool (Shorts Monetization Module), and 70% of net revenue from channel memberships, Super Chat, Super Stickers and Super Thanks (Commerce Product Module). YouTube Premium subscription revenue is shared separately based on how much members watch your content."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does this YouTube revenue calculator work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter your monthly views and RPM (revenue per 1,000 views after YouTube's share) for long-form and Shorts, then add sponsorships, memberships (70% of member payments), Super Chat/Thanks (70%) and other income. The calculator outputs estimated monthly and yearly revenue, a per-source breakdown with shares, your blended RPM and how many total views you would need to earn $1,000 a month at the same mix. Everything runs in your browser; nothing is uploaded."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between CPM and RPM on YouTube?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CPM is what advertisers pay per 1,000 ad impressions, before YouTube's revenue share, and only counts views where an ad was shown. RPM is what you actually earn per 1,000 views after YouTube's share, and it includes ads, YouTube Premium, memberships, Super Chat and Super Stickers divided by all of your views. That is why RPM is always lower than CPM — in a 300-channel study, the median channel monetized only 53% of its views."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a realistic YouTube RPM in 2026-2027?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "YouTube does not publish official RPM benchmarks. In AIR Media-Tech's study of 300 channels (May 2025 to May 2026), the all-niche median RPM was about $2.30 per 1,000 views. Education and Science was highest at $10.22, followed by Transport $5.69, Lifestyle $2.98, News and Politics $2.60, Entertainment $2.43, Crafting and Handmade $2.39, Gadgets and Tech $2.33, Music $2.28, Food and Cooking $2.25, Gaming $2.05 and Business and Finance $2.01. Treat these as starting points, not guarantees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does YouTube Shorts revenue sharing work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each month, ad revenue from the Shorts Feed is pooled and allocated into a Creator Pool based on engaged views and music usage. Creators keep 45% of the revenue allocated to them, whether or not they used music. Starting February 1, 2027, to be eligible for Shorts ad and YouTube Premium revenue for a month, a channel needs at least 10 million qualified Shorts views in the last 90 days (measured to the 15th of the preceding month). Shorts RPM is therefore much lower and more variable than long-form RPM."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much of channel memberships and Super Chat do creators keep?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you accept the Commerce Product Module, YouTube pays creators 70% of net revenues from channel memberships, Super Chat, Super Stickers and Super Thanks. The calculator applies that 70% share to your membership and Super Chat inputs, so you can enter the gross amounts fans pay."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much do YouTube sponsorships pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sponsorship rates are negotiated per channel and vary widely by niche, audience location and average views — there is no official rate card. Common structures are a flat fee per video or a CPM-based rate for expected views. In this calculator, enter the number of brand deals per month and your average flat fee per deal; add affiliate or merch income under other income."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the YouTube Partner Program requirements?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For fan funding features (memberships, Super Chat, Super Thanks) and promoting your own products, YouTube requires 500 subscribers plus 3,000 watch hours in the past 12 months on long-form videos or 3 million Shorts views in the past 90 days. To earn ad revenue sharing, the channel also needs 1,000 subscribers plus 4,000 public watch hours in the past 12 months or 10 million Shorts views in the past 90 days. Rules and eligible countries can change, so check YouTube Studio."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does RPM include YouTube Premium revenue?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. YouTube's RPM metric includes ads, YouTube Premium, channel memberships, Super Chat and Super Stickers divided by all views. CPM covers only ads and YouTube Premium, before YouTube's share, and only on views that monetized. To earn Premium revenue for long-form videos, accept the Watch Page Monetization Module; for Shorts, accept the Shorts feed module."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator include taxes, and can I rely on the result?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No taxes are deducted — the result is gross revenue before income tax, self-employment tax or VAT, which depend on your country. It is an estimate based on the inputs you provide, not a guarantee of earnings; YouTube does not guarantee any level of payment, and ad rates, audience location, seasonality and your monetized-playback rate change month to month. Use your YouTube Analytics RPM for planning and treat the niche benchmarks as directional."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TubeLedger — YouTube Revenue Calculator",
+    "url": "https://koreansumilim.github.io/youtube-revenue-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "TubeLedger" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#calc">Skip to the calculator</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="TubeLedger home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+            <path d="M14 11l15 9-15 9z" fill="#FFF3D6"/>
+            <circle cx="30" cy="30" r="6.5" fill="#F0B44C"/>
+            <path d="M30 27v6M27 30h6" stroke="#1F6F66" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>TubeLedger</strong>
+          <small>YouTube revenue calculator</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#calc">Calculator</a>
+        <a href="#shares">Revenue share</a>
+        <a href="#benchmarks">RPM benchmarks</a>
+        <a href="#faq">FAQ</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">2027 revenue-share rules · free · no sign-up</p>
+          <h1 id="hero-title">What does your YouTube channel<br><span class="hl">really earn</span>?</h1>
+          <p class="hero-sub">Stack long-form ad income (you keep <strong>55%</strong>), Shorts (<strong>45%</strong> of your Creator Pool allocation), brand deals, memberships and Super Chat (<strong>70%</strong>) into one honest monthly number — with your blended RPM and the views you need for $1,000 a month.</p>
+          <div class="hero-chips" aria-label="Key facts">
+            <span class="chip chip-teal">Long-form ads 55%</span>
+            <span class="chip chip-coral">Shorts 45%</span>
+            <span class="chip chip-sun">Members &amp; Super Chat 70%</span>
+            <span class="chip chip-lav">Shorts 10M-view rule from Feb 1, 2027</span>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Creator revenue share summary">
+          <p class="hero-card-title">Where each dollar goes (creator share)</p>
+          <div class="hero-row"><span>Watch Page ads (long-form)</span><strong>55%</strong><span class="bar bar-teal" style="--w:55%"></span></div>
+          <div class="hero-row"><span>Shorts Creator Pool</span><strong>45%</strong><span class="bar bar-coral" style="--w:45%"></span></div>
+          <div class="hero-row"><span>Memberships · Super Chat · Thanks</span><strong>70%</strong><span class="bar bar-sun" style="--w:70%"></span></div>
+          <div class="hero-row"><span>YouTube Premium (long-form)</span><strong>paid by watch time</strong><span class="bar bar-lav" style="--w:55%"></span></div>
+          <p class="hero-card-foot">Source: YouTube Help — YouTube partner earnings overview</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== CALCULATOR ============================== -->
+    <section id="calc" class="calc-section" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="sec-eyebrow">Studio console · everything stays in your browser</p>
+          <h2 id="calc-title">Build your monthly revenue stack</h2>
+        </div>
+
+        <div class="console card">
+          <div class="console-inputs">
+            <form id="calc-form" novalidate>
+              <div class="group">
+                <div class="group-head">
+                  <span class="group-dot dot-teal"></span>
+                  <h3>Long-form videos</h3>
+                </div>
+                <div class="field">
+                  <label for="lf-views">Monthly long-form views <span class="unit">views</span></label>
+                  <div class="pair">
+                    <input type="range" id="lf-views-range" min="0" max="2000000" step="10000" value="100000" aria-label="Long-form monthly views slider">
+                    <input type="number" id="lf-views" name="lf-views" min="0" step="10000" value="100000" inputmode="numeric" autocomplete="off">
+                  </div>
+                  <p class="field-hint">All views (monetized or not) — RPM already accounts for the unmonetized share.</p>
+                </div>
+                <div class="field">
+                  <label for="lf-rpm">Long-form RPM <span class="unit">$ per 1,000 views</span></label>
+                  <div class="pair">
+                    <input type="range" id="lf-rpm-range" min="0" max="20" step="0.1" value="2.3" aria-label="Long-form RPM slider">
+                    <input type="number" id="lf-rpm" name="lf-rpm" min="0" max="50" step="0.01" value="2.30" inputmode="decimal" autocomplete="off">
+                  </div>
+                  <p class="field-hint">After YouTube's 55% share, including Premium. Your YouTube Analytics RPM is the most accurate number.</p>
+                </div>
+                <div class="field">
+                  <label for="niche">Start from a niche benchmark (2026 study)</label>
+                  <select id="niche" name="niche">
+                    <option value="median" selected>All-niche median — $2.30 RPM</option>
+                    <option value="education">Education &amp; Science — $10.22</option>
+                    <option value="transport">Transport — $5.69</option>
+                    <option value="lifestyle">Lifestyle — $2.98</option>
+                    <option value="news">News &amp; Politics — $2.60</option>
+                    <option value="entertainment">Entertainment — $2.43</option>
+                    <option value="crafting">Crafting &amp; Handmade — $2.39</option>
+                    <option value="gadgets">Gadgets &amp; Tech — $2.33</option>
+                    <option value="music">Music — $2.28</option>
+                    <option value="food">Food &amp; Cooking — $2.25</option>
+                    <option value="gaming">Gaming — $2.05</option>
+                    <option value="business">Business &amp; Finance — $2.01</option>
+                    <option value="custom">Custom RPM (my own number)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="group">
+                <div class="group-head">
+                  <span class="group-dot dot-coral"></span>
+                  <h3>Shorts</h3>
+                </div>
+                <div class="field">
+                  <label for="shorts-views">Monthly Shorts views <span class="unit">views</span></label>
+                  <div class="pair">
+                    <input type="range" id="shorts-views-range" min="0" max="5000000" step="25000" value="300000" aria-label="Shorts monthly views slider">
+                    <input type="number" id="shorts-views" name="shorts-views" min="0" step="10000" value="300000" inputmode="numeric" autocomplete="off">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="shorts-rpm">Shorts RPM <span class="unit">$ per 1,000 views</span></label>
+                  <div class="pair">
+                    <input type="range" id="shorts-rpm-range" min="0" max="1" step="0.01" value="0.1" aria-label="Shorts RPM slider">
+                    <input type="number" id="shorts-rpm" name="shorts-rpm" min="0" max="5" step="0.01" value="0.10" inputmode="decimal" autocomplete="off">
+                  </div>
+                  <p class="field-hint">Shorts pay 45% of your Creator Pool allocation. From Feb 1, 2027 you need 10M qualified Shorts views in 90 days to be eligible for that month.</p>
+                </div>
+              </div>
+
+              <div class="group">
+                <div class="group-head">
+                  <span class="group-dot dot-sun"></span>
+                  <h3>Brand deals &amp; fan funding</h3>
+                </div>
+                <div class="pair-grid">
+                  <div class="field">
+                    <label for="deals-count">Sponsored videos <span class="unit">/ month</span></label>
+                    <div class="pair">
+                      <input type="range" id="deals-count-range" min="0" max="10" step="1" value="1" aria-label="Deals per month slider">
+                      <input type="number" id="deals-count" name="deals-count" min="0" step="1" value="1" inputmode="numeric" autocomplete="off">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="deal-rate">Average deal fee <span class="unit">$</span></label>
+                    <div class="pair">
+                      <input type="range" id="deal-rate-range" min="0" max="10000" step="100" value="1200" aria-label="Average deal fee slider">
+                      <input type="number" id="deal-rate" name="deal-rate" min="0" step="50" value="1200" inputmode="numeric" autocomplete="off">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="members">Channel members <span class="unit">people</span></label>
+                    <div class="pair">
+                      <input type="range" id="members-range" min="0" max="2000" step="10" value="50" aria-label="Members slider">
+                      <input type="number" id="members" name="members" min="0" step="1" value="50" inputmode="numeric" autocomplete="off">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="member-price">Membership price <span class="unit">$ / month</span></label>
+                    <div class="pair">
+                      <input type="range" id="member-price-range" min="0" max="50" step="1" value="5" aria-label="Membership price slider">
+                      <input type="number" id="member-price" name="member-price" min="0" step="0.01" value="4.99" inputmode="decimal" autocomplete="off">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="superchat">Super Chat · Thanks · Stickers <span class="unit">$ / month</span></label>
+                    <div class="pair">
+                      <input type="range" id="superchat-range" min="0" max="2000" step="10" value="40" aria-label="Super Chat monthly amount slider">
+                      <input type="number" id="superchat" name="superchat" min="0" step="5" value="40" inputmode="numeric" autocomplete="off">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="other">Other income <span class="unit">$ / month</span></label>
+                    <div class="pair">
+                      <input type="range" id="other-range" min="0" max="5000" step="50" value="100" aria-label="Other monthly income slider">
+                      <input type="number" id="other" name="other" min="0" step="10" value="100" inputmode="numeric" autocomplete="off">
+                    </div>
+                    <p class="field-hint">Affiliate links, merch, digital products, course sales — after platform fees.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button type="submit" class="btn btn-primary" id="calc-submit">Calculate revenue</button>
+                <button type="button" class="btn btn-ghost" id="calc-reset">Reset</button>
+                <button type="button" class="btn btn-mini" id="copy-link">Copy link</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="console-output">
+            <div class="result-card" id="result-card" aria-live="polite">
+              <p class="result-kicker">Estimated creator revenue (after YouTube's share)</p>
+              <p class="result-total" id="total-monthly" data-usd="0">$0.00<span>/month</span></p>
+              <p class="result-yearly">Yearly <strong id="total-yearly">$0.00</strong> · Blended RPM <strong id="blended-rpm">$0.00</strong> per 1,000 total views</p>
+
+              <div class="breakdown" id="breakdown">
+                <div class="bd-item" data-part="longform">
+                  <div class="bd-top"><span class="bd-name">Long-form ads &amp; Premium</span><span class="bd-amt" id="amt-longform">$0.00</span></div>
+                  <div class="bar-track"><span class="bar-fill fill-teal" id="bar-longform"></span></div>
+                  <p class="bd-sub"><span id="share-longform">0%</span> of total · gross ad spend before 55% share ≈ <span id="gross-longform">$0.00</span></p>
+                </div>
+                <div class="bd-item" data-part="shorts">
+                  <div class="bd-top"><span class="bd-name">Shorts (Creator Pool · 45%)</span><span class="bd-amt" id="amt-shorts">$0.00</span></div>
+                  <div class="bar-track"><span class="bar-fill fill-coral" id="bar-shorts"></span></div>
+                  <p class="bd-sub"><span id="share-shorts">0%</span> of total</p>
+                </div>
+                <div class="bd-item" data-part="sponsors">
+                  <div class="bd-top"><span class="bd-name">Sponsorships</span><span class="bd-amt" id="amt-sponsors">$0.00</span></div>
+                  <div class="bar-track"><span class="bar-fill fill-sun" id="bar-sponsors"></span></div>
+                  <p class="bd-sub"><span id="share-sponsors">0%</span> of total · flat fees, paid in full</p>
+                </div>
+                <div class="bd-item" data-part="members">
+                  <div class="bd-top"><span class="bd-name">Channel memberships (70%)</span><span class="bd-amt" id="amt-members">$0.00</span></div>
+                  <div class="bar-track"><span class="bar-fill fill-lav" id="bar-members"></span></div>
+                  <p class="bd-sub"><span id="share-members">0%</span> of total · members pay <span id="gross-members">$0.00</span></p>
+                </div>
+                <div class="bd-item" data-part="fanfunding">
+                  <div class="bd-top"><span class="bd-name">Super Chat · Thanks · Stickers (70%)</span><span class="bd-amt" id="amt-fanfunding">$0.00</span></div>
+                  <div class="bar-track"><span class="bar-fill fill-sky" id="bar-fanfunding"></span></div>
+                  <p class="bd-sub"><span id="share-fanfunding">0%</span> of total</p>
+                </div>
+                <div class="bd-item" data-part="other">
+                  <div class="bd-top"><span class="bd-name">Other income</span><span class="bd-amt" id="amt-other">$0.00</span></div>
+                  <div class="bar-track"><span class="bar-fill fill-ink" id="bar-other"></span></div>
+                  <p class="bd-sub"><span id="share-other">0%</span> of total · affiliate · merch · products</p>
+                </div>
+              </div>
+
+              <div class="milestone" id="milestone">
+                <p class="milestone-label">To earn <strong>$1,000 / month</strong> at this same mix</p>
+                <p class="milestone-value" id="views-for-1000">—</p>
+                <p class="milestone-sub" id="milestone-sub">total views per month (long-form + Shorts) at your blended RPM</p>
+              </div>
+
+              <p class="result-note" id="result-note">Estimates only — taxes are not deducted. Enter gross amounts for memberships and Super Chat; the calculator applies YouTube's 70% share.</p>
+              <div class="result-actions">
+                <button type="button" class="btn btn-soft" id="copy-result">Copy result</button>
+              </div>
+            </div>
+
+            <!-- Recommended product card (below the result · English tool · own product) -->
+            <div id="promo-slot" class="promo-slot" data-slot-state="off" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== REVENUE SHARE ============================== -->
+    <section id="shares" class="shares-section" aria-labelledby="shares-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="sec-eyebrow">YouTube Help · current partner modules</p>
+          <h2 id="shares-title">How YouTube splits revenue — the 2027 rules</h2>
+        </div>
+        <div class="share-grid">
+          <article class="share-card card">
+            <span class="share-pct sp-teal">55%</span>
+            <h3>Long-form ads (Watch Page)</h3>
+            <p>Accept the Watch Page Monetization Module and YouTube pays creators <strong>55% of net revenues</strong> from ads displayed on public videos on the Watch Page — including when your videos play embedded on other sites and apps.</p>
+          </article>
+          <article class="share-card card">
+            <span class="share-pct sp-coral">45%</span>
+            <h3>Shorts (Creator Pool)</h3>
+            <p>Shorts Feed ad revenue is pooled monthly, allocated to the Creator Pool by engaged views and music usage, and creators keep <strong>45%</strong> of what is allocated to them. From <strong>February 1, 2027</strong>, a channel needs at least <strong>10 million qualified Shorts views in the last 90 days</strong> to earn Shorts ad and Premium revenue for that month.</p>
+          </article>
+          <article class="share-card card">
+            <span class="share-pct sp-sun">70%</span>
+            <h3>Memberships · Super Chat · Thanks</h3>
+            <p>With the Commerce Product Module, YouTube pays creators <strong>70% of net revenues</strong> from channel memberships, Super Chat, Super Stickers and Super Thanks. Transaction taxes such as VAT or GST are not counted as revenue.</p>
+          </article>
+          <article class="share-card card">
+            <span class="share-pct sp-lav">Watch time</span>
+            <h3>YouTube Premium</h3>
+            <p>Premium membership fees are distributed to creators based on how much Premium members watch their content. Long-form Premium revenue requires the Watch Page module; Shorts Premium revenue is paid at <strong>45%</strong> and requires the Shorts module.</p>
+          </article>
+        </div>
+
+        <div class="card table-card ypp-card">
+          <h3>YouTube Partner Program thresholds</h3>
+          <div class="table-wrap">
+            <table class="mini-table">
+              <thead><tr><th scope="col">Feature</th><th scope="col">Subscribers</th><th scope="col">Long-form watch hours (12 mo.)</th><th scope="col">Shorts views (90 days)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Fan funding, own products</th><td>500</td><td>3,000</td><td>3 million</td></tr>
+                <tr><th scope="row">Ad revenue sharing</th><td>1,000</td><td>4,000</td><td>10 million</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-foot">Thresholds are “or” between watch hours and Shorts views. Eligibility and available features vary by country; confirm in YouTube Studio → Earn.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== BENCHMARKS ============================== -->
+    <section id="benchmarks" class="benchmarks-section" aria-labelledby="benchmarks-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="sec-eyebrow">AIR Media-Tech · 300 channels · May 2025 – May 2026</p>
+          <h2 id="benchmarks-title">Median RPM by niche (verified Studio data)</h2>
+          <p class="section-desc">RPM is after YouTube's 45% cut and counts every view — including the ~47% of views that never show an ad (median monetized playback rate 53%). Medians, not averages. Niches marked * had fewer than 10 channels in the sample.</p>
+        </div>
+        <div class="card table-card">
+          <div class="table-wrap">
+            <table class="rpm-table">
+              <thead>
+                <tr><th scope="col">Niche</th><th scope="col" class="num">Median RPM</th><th scope="col" class="num">Typical range (P25–P75)</th><th scope="col" class="num">Median Studio CPM</th><th scope="col" class="num">Views for $1,000</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Education &amp; Science</th><td class="num">$10.22</td><td class="num">$2.31 – $19.50</td><td class="num">$5.91</td><td class="num">~98,000</td></tr>
+                <tr><th scope="row">Transport *</th><td class="num">$5.69</td><td class="num">$3.17 – $9.81</td><td class="num">$5.88</td><td class="num">~176,000</td></tr>
+                <tr><th scope="row">Lifestyle</th><td class="num">$2.98</td><td class="num">$1.77 – $5.24</td><td class="num">$5.32</td><td class="num">~336,000</td></tr>
+                <tr><th scope="row">News &amp; Politics *</th><td class="num">$2.60</td><td class="num">$1.79 – $3.62</td><td class="num">$4.51</td><td class="num">~385,000</td></tr>
+                <tr><th scope="row">Entertainment</th><td class="num">$2.43</td><td class="num">$0.88 – $5.02</td><td class="num">$3.98</td><td class="num">~412,000</td></tr>
+                <tr><th scope="row">Crafting &amp; Handmade</th><td class="num">$2.39</td><td class="num">$1.00 – $3.90</td><td class="num">$3.42</td><td class="num">~418,000</td></tr>
+                <tr><th scope="row">Gadgets &amp; Tech</th><td class="num">$2.33</td><td class="num">$0.70 – $3.71</td><td class="num">$5.73</td><td class="num">~430,000</td></tr>
+                <tr><th scope="row">Music</th><td class="num">$2.28</td><td class="num">$1.35 – $4.16</td><td class="num">$4.05</td><td class="num">~439,000</td></tr>
+                <tr><th scope="row">Food &amp; Cooking *</th><td class="num">$2.25</td><td class="num">$1.50 – $3.11</td><td class="num">$4.04</td><td class="num">~445,000</td></tr>
+                <tr><th scope="row">Gaming</th><td class="num">$2.05</td><td class="num">$0.70 – $3.62</td><td class="num">$4.05</td><td class="num">~487,000</td></tr>
+                <tr><th scope="row">Business &amp; Finance *</th><td class="num">$2.01</td><td class="num">$0.73 – $5.17</td><td class="num">$4.84</td><td class="num">~498,000</td></tr>
+                <tr class="row-median"><th scope="row">All-niche median</th><td class="num">$2.30</td><td class="num">—</td><td class="num">—</td><td class="num">~435,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-foot">Source: AIR Media-Tech, “YouTube RPM calculator 2026: real data from 300 channels” (published 2026-07-01), 3,595 channel-months, channels from 10K to 50M subscribers. CPM figures on third-party sites run 1.5–2× higher than Studio CPM because they only count monetized views.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== GUIDE ============================== -->
+    <section id="guide" class="guide-section" aria-labelledby="guide-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="sec-eyebrow">Read before you plan</p>
+          <h2 id="guide-title">CPM vs RPM — and what this calculator leaves out</h2>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card card">
+            <h3>① CPM is not your paycheck</h3>
+            <p><strong>CPM</strong> is what an advertiser pays for 1,000 ad impressions, before YouTube's share, counting only views where an ad ran. <strong>RPM</strong> is what you keep per 1,000 views after YouTube's share, and it includes Premium, memberships, Super Chat and Super Stickers divided by <em>all</em> views.</p>
+            <p>So ad RPM can never exceed 55% of CPM on long-form — and in practice it lands well below, because only about 53% of views in the median channel monetize.</p>
+          </article>
+          <article class="guide-card card">
+            <h3>② What the numbers cover</h3>
+            <ul class="example-list">
+              <li><strong>Long-form:</strong> enter your Studio RPM (ads + Premium). Gross ad spend before share ≈ RPM ÷ 0.55 per 1,000 views, shown in the breakdown.</li>
+              <li><strong>Shorts:</strong> 45% of your Creator Pool allocation — enter the Shorts RPM you see in Studio. Shorts earnings are pooled per country, so they move month to month.</li>
+              <li><strong>Memberships &amp; Super Chat:</strong> enter what fans pay; the calculator applies the 70% creator share. App-store fees on iOS purchases are not modelled.</li>
+              <li><strong>Not included:</strong> income tax, self-employment tax or VAT, sponsorship agency fees, merchandise costs, and YouTube's 10%–30% U.S. withholding on some international creators (claim treaty benefits in Studio).</li>
+            </ul>
+          </article>
+          <article class="guide-card card">
+            <h3>③ The Feb 1, 2027 Shorts change</h3>
+            <p>Starting <strong>February 1, 2027</strong>, Shorts ad and YouTube Premium revenue for a month requires <strong>at least 10 million qualified Shorts views in the last 90 days</strong>, measured over the 90-day period ending on the 15th day of the month before the month being calculated. Channels below that keep long-form ad revenue, fan funding and sponsorships — just not Shorts Feed revenue for that month.</p>
+          </article>
+          <article class="guide-card card">
+            <h3>④ Turning views into a business</h3>
+            <p>Ad RPM is the most volatile line. Creators who want steadier income usually stack sponsorships, memberships and their own products on top of ads. This calculator lets you model any mix — try setting long-form views to zero and sponsorship/other income to the number you need: the milestone box tells you how many views $1,000 a month takes at your current RPM.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section id="faq" class="faq-section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="sec-eyebrow">Frequently asked questions</p>
+          <h2 id="faq-title">YouTube revenue FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>How much does YouTube pay creators in 2027?</summary>
+            <p>YouTube pays 55% of net revenue from ads on the Watch Page for long-form videos (Watch Page Monetization Module), 45% of the revenue allocated to your Shorts from the Creator Pool (Shorts Monetization Module), and 70% of net revenue from channel memberships, Super Chat, Super Stickers and Super Thanks (Commerce Product Module). YouTube Premium subscription revenue is shared separately based on how much members watch your content.</p>
+          </details>
+          <details>
+            <summary>How does this YouTube revenue calculator work?</summary>
+            <p>Enter your monthly views and RPM (revenue per 1,000 views after YouTube's share) for long-form and Shorts, then add sponsorships, memberships (70% of member payments), Super Chat/Thanks (70%) and other income. The calculator outputs estimated monthly and yearly revenue, a per-source breakdown with shares, your blended RPM and how many total views you would need to earn $1,000 a month at the same mix. Everything runs in your browser; nothing is uploaded.</p>
+          </details>
+          <details>
+            <summary>What is the difference between CPM and RPM on YouTube?</summary>
+            <p>CPM is what advertisers pay per 1,000 ad impressions, before YouTube's revenue share, and only counts views where an ad was shown. RPM is what you actually earn per 1,000 views after YouTube's share, and it includes ads, YouTube Premium, memberships, Super Chat and Super Stickers divided by all of your views. That is why RPM is always lower than CPM — in a 300-channel study, the median channel monetized only 53% of its views.</p>
+          </details>
+          <details>
+            <summary>What is a realistic YouTube RPM in 2026-2027?</summary>
+            <p>YouTube does not publish official RPM benchmarks. In AIR Media-Tech's study of 300 channels (May 2025 to May 2026), the all-niche median RPM was about $2.30 per 1,000 views. Education and Science was highest at $10.22, followed by Transport $5.69, Lifestyle $2.98, News and Politics $2.60, Entertainment $2.43, Crafting and Handmade $2.39, Gadgets and Tech $2.33, Music $2.28, Food and Cooking $2.25, Gaming $2.05 and Business and Finance $2.01. Treat these as starting points, not guarantees.</p>
+          </details>
+          <details>
+            <summary>How does YouTube Shorts revenue sharing work?</summary>
+            <p>Each month, ad revenue from the Shorts Feed is pooled and allocated into a Creator Pool based on engaged views and music usage. Creators keep 45% of the revenue allocated to them, whether or not they used music. Starting February 1, 2027, to be eligible for Shorts ad and YouTube Premium revenue for a month, a channel needs at least 10 million qualified Shorts views in the last 90 days (measured to the 15th of the preceding month). Shorts RPM is therefore much lower and more variable than long-form RPM.</p>
+          </details>
+          <details>
+            <summary>How much of channel memberships and Super Chat do creators keep?</summary>
+            <p>If you accept the Commerce Product Module, YouTube pays creators 70% of net revenues from channel memberships, Super Chat, Super Stickers and Super Thanks. The calculator applies that 70% share to your membership and Super Chat inputs, so you can enter the gross amounts fans pay.</p>
+          </details>
+          <details>
+            <summary>How much do YouTube sponsorships pay?</summary>
+            <p>Sponsorship rates are negotiated per channel and vary widely by niche, audience location and average views — there is no official rate card. Common structures are a flat fee per video or a CPM-based rate for expected views. In this calculator, enter the number of brand deals per month and your average flat fee per deal; add affiliate or merch income under other income.</p>
+          </details>
+          <details>
+            <summary>What are the YouTube Partner Program requirements?</summary>
+            <p>For fan funding features (memberships, Super Chat, Super Thanks) and promoting your own products, YouTube requires 500 subscribers plus 3,000 watch hours in the past 12 months on long-form videos or 3 million Shorts views in the past 90 days. To earn ad revenue sharing, the channel also needs 1,000 subscribers plus 4,000 public watch hours in the past 12 months or 10 million Shorts views in the past 90 days. Rules and eligible countries can change, so check YouTube Studio.</p>
+          </details>
+          <details>
+            <summary>Does RPM include YouTube Premium revenue?</summary>
+            <p>Yes. YouTube's RPM metric includes ads, YouTube Premium, channel memberships, Super Chat and Super Stickers divided by all views. CPM covers only ads and YouTube Premium, before YouTube's share, and only on views that monetized. To earn Premium revenue for long-form videos, accept the Watch Page Monetization Module; for Shorts, accept the Shorts feed module.</p>
+          </details>
+          <details>
+            <summary>Does this calculator include taxes, and can I rely on the result?</summary>
+            <p>No taxes are deducted — the result is gross revenue before income tax, self-employment tax or VAT, which depend on your country. It is an estimate based on the inputs you provide, not a guarantee of earnings; YouTube does not guarantee any level of payment, and ad rates, audience location, seasonality and your monetized-playback rate change month to month. Use your YouTube Analytics RPM for planning and treat the niche benchmarks as directional.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SOURCES ============================== -->
+    <section id="sources" class="sources-section" aria-labelledby="sources-title">
+      <div class="container">
+        <h2 id="sources-title">Official sources &amp; data</h2>
+        <div class="source-grid">
+          <a class="source-link card" href="https://support.google.com/youtube/answer/72902?hl=en" target="_blank" rel="noopener">
+            <span class="source-kicker">YouTube Help</span>
+            <strong>YouTube partner earnings overview</strong>
+            <span>55% Watch Page · 45% Shorts · 70% fan funding</span>
+          </a>
+          <a class="source-link card" href="https://support.google.com/youtube/answer/12504220" target="_blank" rel="noopener">
+            <span class="source-kicker">YouTube Help</span>
+            <strong>YouTube Shorts monetization policies</strong>
+            <span>Creator Pool · 10M qualified views (Feb 1, 2027)</span>
+          </a>
+          <a class="source-link card" href="https://support.google.com/youtube/answer/9314357?hl=en" target="_blank" rel="noopener">
+            <span class="source-kicker">YouTube Help</span>
+            <strong>Understand ad revenue insights (CPM vs RPM)</strong>
+            <span>Definitions · what RPM includes</span>
+          </a>
+          <a class="source-link card" href="https://www.youtube.com/creators/earn/ads-and-premium/" target="_blank" rel="noopener">
+            <span class="source-kicker">YouTube for Creators</span>
+            <strong>Earn revenue with ads &amp; YouTube Premium</strong>
+            <span>Long-form, Shorts, Premium distribution</span>
+          </a>
+          <a class="source-link card" href="https://blog.youtube/creator-and-artist-stories/youtube-partner-program-explained/" target="_blank" rel="noopener">
+            <span class="source-kicker">YouTube Blog</span>
+            <strong>YouTube Partner Program, explained</strong>
+            <span>500 / 1,000 subscriber thresholds</span>
+          </a>
+          <a class="source-link card" href="https://air.io/en/air-data-findings/how-much-does-youtube-really-pay-in-2026-real-rpm-data-from-300-channels" target="_blank" rel="noopener">
+            <span class="source-kicker">AIR Media-Tech</span>
+            <strong>YouTube RPM calculator 2026: data from 300 channels</strong>
+            <span>Median RPM by niche · 53% monetized playback</span>
+          </a>
+        </div>
+
+        <div class="disclaimer card" id="disclaimer">
+          <h3>Estimate disclaimer</h3>
+          <p>TubeLedger is an independent free calculator and is not affiliated with or endorsed by YouTube or Google. Results are estimates based on the inputs you enter and on publicly documented revenue-share rates (Watch Page ads 55%, Shorts 45% of the Creator Pool allocation, Commerce Product Module 70%). Actual earnings depend on your audience country, niche, ad rates, seasonality, watch time, eligibility for each module and YouTube's own calculations. Taxes are not deducted.</p>
+          <p class="disclaimer-meta">Rates checked 2026-12-22 · Shorts 10M-view rule effective 2027-02-01 · RPM benchmarks: AIR Media-Tech (2026-07-01), 300 channels, May 2025 – May 2026</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">TubeLedger</p>
+        <p class="footer-desc">YouTube Revenue Calculator · AdSense · Shorts · Sponsorships · Memberships · free web tool · 2026</p>
+      </div>
+      <div class="footer-meta">
+        <a href="#calc">Calculator</a>
+        <a href="#shares">Revenue share</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#faq">FAQ</a>
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
