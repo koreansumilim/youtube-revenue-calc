@@ -26,24 +26,28 @@
 - Palette: frost-blue paper · teal · coral · sunflower · lavender
 - Recommended product card below the result: **ShopWidget Pack $12** — `https://standby76.gumroad.com/l/shop-widgets-pack`
   (`rel="noopener sponsored"`, `promoCard.enabled` toggle). No Coupang banners anywhere (English tool rule).
+- Editor's tip inset right below the "Median RPM by niche" benchmark table: **vidIQ affiliate** —
+  `https://vidiq.com/tubeledger` (`rel="noopener sponsored"`, `target="_blank"`, `affiliateCard.enabled` toggle),
+  one-line natural tip + small gray disclosure "Affiliate link — we may earn a commission at no extra cost to you."
+  (vidIQ Affiliate Center custom URL `vidiq.com/tubeledger`, Associate 15% lifetime, PayPal `standb2me@naver.com`).
 - SEO: title/description/keywords, canonical, OG/Twitter (en_US), JSON-LD FAQPage (10) + WebApplication,
   `google-site-verification`, `robots.txt`, `sitemap.xml`
 
 ## Files
 
 ```
-index.html   · static page (console, revenue share, RPM benchmarks, guide, FAQ, sources)
+index.html   · static page (console, revenue share, RPM benchmarks + vidIQ editor tip inset, guide, FAQ, sources)
 styles.css   · frost-blue console styling
-app.js       · POLICY (shares, niches, YPP) · calcYouTube · range/number sync · promo render
-config.js    · siteUrl + promoCard settings (no build step)
-tests/verify.py · local Playwright verification (63/63)
+app.js       · POLICY (shares, niches, YPP) · calcYouTube · range/number sync · promo + affiliate render
+config.js    · siteUrl + promoCard + affiliateCard settings (no build step)
+tests/verify.py · local Playwright verification (72/72)
 previews/    · og.png, result.png, promo.png, benchmarks.png, mobile captures
 ```
 
 ## Verify
 
 ```bash
-python3 tests/verify.py   # 63/63 passed (2026-12-22)
+python3 tests/verify.py   # 72/72 passed (2026-12-22)
 ```
 
 ## Sources

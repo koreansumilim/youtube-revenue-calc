@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-22T04:36:57.455839+09:00",
+  "generated_at": "2026-12-22T08:10:21.192818+09:00",
   "today": "2026-12-22",
   "deploy_url": "https://koreansumilim.github.io/youtube-revenue-calc/",
-  "passed": 63,
+  "passed": 72,
   "failed": 0,
-  "total": 63,
+  "total": 72,
   "metrics": {
     "desktop_landing": {
       "docScrollWidth": 1280,
@@ -26,25 +26,25 @@
       "id": "static.root",
       "name": "index.html HTTP 200 text/html",
       "ok": true,
-      "detail": "200 text/html 46133b"
+      "detail": "200 text/html 46325b"
     },
     {
       "id": "static.styles.css",
       "name": "styles.css HTTP 200 (css)",
       "ok": true,
-      "detail": "200 text/css 19113b"
+      "detail": "200 text/css 20078b"
     },
     {
       "id": "static.app.js",
       "name": "app.js HTTP 200 (javascript)",
       "ok": true,
-      "detail": "200 text/javascript 17372b"
+      "detail": "200 text/javascript 18533b"
     },
     {
       "id": "static.config.js",
       "name": "config.js HTTP 200 (javascript)",
       "ok": true,
-      "detail": "200 text/javascript 2116b"
+      "detail": "200 text/javascript 2797b"
     },
     {
       "id": "static.robots.txt",
@@ -138,7 +138,7 @@
     },
     {
       "id": "content.no_coupang",
-      "name": "English tool: no Coupang banner anywhere in HTML/config",
+      "name": "English tool: no Coupang string anywhere in HTML/CSS/JS/config",
       "ok": true,
       "detail": ""
     },
@@ -323,6 +323,42 @@
       "detail": ""
     },
     {
+      "id": "affiliate.default",
+      "name": "벤치마크 표 아래 vidIQ 에디터 팁 노출 · CTA href https://vidiq.com/tubeledger · target _blank · rel noopener sponsored",
+      "ok": true,
+      "detail": "https://vidiq.com/tubeledger"
+    },
+    {
+      "id": "affiliate.copy",
+      "name": "에디터 팁 문구: Editor's tip · real RPM against these benchmarks · vidIQ · live RPM, CTR, and impressions · Try vidIQ free",
+      "ok": true,
+      "detail": "Editor's tip Want to see your real RPM against these benchmarks? vidIQ's free extension shows live RPM, CTR, and impressions inside YouTube Studio. Try vidIQ free → |  | Affiliate link — we may earn a"
+    },
+    {
+      "id": "affiliate.disclosure",
+      "name": "작은 회색 제휴 고지 문구",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "affiliate.position",
+      "name": "에디터 팁이 RPM 벤치마크 표 바로 아래(같은 카드 내부) · 표 하단보다 아래 · 겹침 없음",
+      "ok": true,
+      "detail": "table bottom=3482 tip y=3538 inside=True"
+    },
+    {
+      "id": "affiliate.config",
+      "name": "config.js affiliateCard enabled:true · url vidiq.com/tubeledger · rel noopener sponsored · promoCard 유지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "affiliate.slot",
+      "name": "index.html #benchmarks 안에 affiliate-slot · 초기 hidden 마크업",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "id": "layout.desktop.landing",
       "name": "desktop initial view horizontal scroll 0 (1280px)",
       "ok": true,
@@ -353,6 +389,18 @@
       "detail": ""
     },
     {
+      "id": "affiliate.mobile",
+      "name": "모바일: vidIQ 에디터 팁 노출 · CTA href 유지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "layout.mobile.affiliate_overflow",
+      "name": "모바일 벤치마크·vidIQ 팁 위치에서 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=390 / offenders=0"
+    },
+    {
       "id": "layout.mobile.result_overflow",
       "name": "모바일 결과·추천 카드 후 가로 스크롤 0",
       "ok": true,
@@ -367,6 +415,12 @@
     {
       "id": "promo.toggle_off",
       "name": "config.js promoCard.enabled=false → 추천 카드 hidden · data-slot-state off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "affiliate.toggle_off",
+      "name": "config.js affiliateCard.enabled=false → 에디터 팁 hidden · data-slot-state off",
       "ok": true,
       "detail": ""
     },

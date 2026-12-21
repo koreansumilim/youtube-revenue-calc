@@ -6,8 +6,9 @@
 
    1) siteUrl   — canonical · og:url · og:image · share links
    2) promoCard — recommended product card below the result (English tool: own product only)
-   3) crossLink — optional secondary cross-link (off by default)
-   4) Revenue-share rates, Creator Pool rules and benchmarks live in app.js POLICY
+   3) affiliateCard — one-line Editor's tip inset right below the RPM benchmark table (vidIQ affiliate)
+   4) crossLink — optional secondary cross-link (off by default)
+   5) Revenue-share rates, Creator Pool rules and benchmarks live in app.js POLICY
    ========================================================================== */
 window.YOUTUBE_REVENUE_CONFIG = {
   siteName: 'TubeLedger — YouTube Revenue Calculator',
@@ -26,6 +27,19 @@ window.YOUTUBE_REVENUE_CONFIG = {
     ctaLabel: 'See ShopWidget Pack ($12)',
     url: 'https://standby76.gumroad.com/l/shop-widgets-pack',
     note: 'One-time payment · Instant download · Made by Seoul Local Lab',
+    rel: 'noopener sponsored'
+  },
+
+  /* Editor's tip inset — sits right below the "Median RPM by niche" benchmark table.
+     One-line natural tip + small gray affiliate disclosure. */
+  affiliateCard: {
+    enabled: true,
+    tag: "Editor's tip",
+    question: 'Want to see your real RPM against these benchmarks?',
+    text: "vidIQ's free extension shows live RPM, CTR, and impressions inside YouTube Studio.",
+    ctaLabel: 'Try vidIQ free →',
+    url: 'https://vidiq.com/tubeledger',
+    note: 'Affiliate link — we may earn a commission at no extra cost to you.',
     rel: 'noopener sponsored'
   },
 

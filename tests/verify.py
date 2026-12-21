@@ -24,6 +24,8 @@ REPORT_PATH = os.path.join(HERE, "report.json")
 TODAY = "2026-12-22"
 DEPLOY_URL = "https://koreansumilim.github.io/youtube-revenue-calc/"
 PROMO_URL = "https://standby76.gumroad.com/l/shop-widgets-pack"
+VIDIQ_URL = "https://vidiq.com/tubeledger"
+VIDIQ_DISCLOSURE = "Affiliate link — we may earn a commission at no extra cost to you."
 
 BUNDLED_LIBS = "/workspace/.local/chromium-deps/root/usr/lib/x86_64-linux-gnu"
 if os.path.isdir(BUNDLED_LIBS):
@@ -220,7 +222,7 @@ CASES = [
     case(lfViews=12345, lfRpm=3.33, shortsViews=67890, shortsRpm=0.12, deals=2, dealRate=777, members=17, memberPrice=7.5, superchat=33, other=45),
 ]
 
-MOCK_PROMO_OFF = """window.YOUTUBE_REVENUE_CONFIG = { siteName: 'TubeLedger', publisherName: 'TubeLedger', siteUrl: 'https://koreansumilim.github.io/youtube-revenue-calc/', promoCard: { enabled: false, title: '', description: '', bullets: [], ctaLabel: '', url: '' } };"""
+MOCK_PROMO_OFF = """window.YOUTUBE_REVENUE_CONFIG = { siteName: 'TubeLedger', publisherName: 'TubeLedger', siteUrl: 'https://koreansumilim.github.io/youtube-revenue-calc/', promoCard: { enabled: false, title: '', description: '', bullets: [], ctaLabel: '', url: '' }, affiliateCard: { enabled: false, url: '' } };"""
 
 
 def main():
@@ -268,7 +270,8 @@ def main():
             vis_q = re.findall(r"<summary>(.*?)</summary>", faq_html)
             ld_q = [q["name"] for q in faq_ld["mainEntity"]] if faq_ld else []
             check("seo.faq_match", "Visible FAQ 10 questions ↔ JSON-LD questions exact match", len(vis_q) == 10 and [v.replace("&amp;", "&") for v in vis_q] == ld_q, f"{len(vis_q)} vs {len(ld_q)}")
-            check("content.no_coupang", "English tool: no Coupang banner anywhere in HTML/config", "coupang" not in html.lower())
+            site_src = html + open(os.path.join(ROOT, "config.js"), encoding="utf-8").read() + open(os.path.join(ROOT, "app.js"), encoding="utf-8").read() + open(os.path.join(ROOT, "styles.css"), encoding="utf-8").read()
+            check("content.no_coupang", "English tool: no Coupang string anywhere in HTML/CSS/JS/config", "coupang" not in site_src.lower())
 
             # ---------------- desktop ----------------
             ctx = browser.new_context(viewport={"width": 1280, "height": 900}, permissions=["clipboard-read", "clipboard-write"])
@@ -387,6 +390,24 @@ def main():
             cfg_src = open(os.path.join(ROOT, "config.js"), encoding="utf-8").read()
             check("promo.config", "config.js promoCard enabled:true · url shop-widgets-pack · 쿠팡 문자열 없음", "enabled: true" in cfg_src and PROMO_URL in cfg_src and "coupang" not in cfg_src.lower())
 
+            # vidIQ editor-tip inset (below the RPM benchmark table)
+            check("affiliate.default", "벤치마크 표 아래 vidIQ 에디터 팁 노출 · CTA href https://vidiq.com/tubeledger · target _blank · rel noopener sponsored",
+                  page.locator("#affiliate-tip").is_visible() and page.get_attribute("#affiliate-cta", "href") == VIDIQ_URL
+                  and page.get_attribute("#affiliate-cta", "target") == "_blank" and page.get_attribute("#affiliate-cta", "rel") == "noopener sponsored",
+                  page.get_attribute("#affiliate-cta", "href"))
+            aff_txt = page.inner_text("#affiliate-tip")
+            check("affiliate.copy", "에디터 팁 문구: Editor's tip · real RPM against these benchmarks · vidIQ · live RPM, CTR, and impressions · Try vidIQ free",
+                  all(t in aff_txt for t in ["Editor's tip", "real RPM against these benchmarks", "vidIQ", "live RPM, CTR, and impressions", "Try vidIQ free"]), aff_txt.replace("\n", " | ")[:200])
+            check("affiliate.disclosure", "작은 회색 제휴 고지 문구", VIDIQ_DISCLOSURE in aff_txt)
+            aff_inside = page.evaluate("() => document.querySelector('#benchmarks .table-card').contains(document.querySelector('#affiliate-tip'))")
+            table_box = page.locator("#benchmarks .rpm-table").bounding_box()
+            aff_box = page.locator("#affiliate-tip").bounding_box()
+            check("affiliate.position", "에디터 팁이 RPM 벤치마크 표 바로 아래(같은 카드 내부) · 표 하단보다 아래 · 겹침 없음",
+                  aff_inside and aff_box["y"] >= table_box["y"] + table_box["height"] - 1, f"table bottom={table_box['y'] + table_box['height']:.0f} tip y={aff_box['y']:.0f} inside={aff_inside}")
+            check("affiliate.config", "config.js affiliateCard enabled:true · url vidiq.com/tubeledger · rel noopener sponsored · promoCard 유지",
+                  "affiliateCard" in cfg_src and VIDIQ_URL in cfg_src and "noopener sponsored" in cfg_src and PROMO_URL in cfg_src and "enabled: true" in cfg_src)
+            check("affiliate.slot", "index.html #benchmarks 안에 affiliate-slot · 초기 hidden 마크업", 'id="affiliate-slot"' in html and html.count('id="affiliate-slot"') == 1)
+
             # ---------------- layout desktop ----------------
             def layout_checks(pg, label, expected_w):
                 ov = overflow_info(pg)
@@ -415,6 +436,11 @@ def main():
             static_header(mp, True)
             layout_checks(mp, "mobile", 390)
             check("layout.mobile.best", "모바일 기본 결과 $1,762.65", "$1,762.65" in mp.inner_text("#total-monthly"))
+            check("affiliate.mobile", "모바일: vidIQ 에디터 팁 노출 · CTA href 유지", mp.locator("#affiliate-tip").is_visible() and mp.get_attribute("#affiliate-cta", "href") == VIDIQ_URL)
+            mp.locator("#affiliate-tip").scroll_into_view_if_needed(); mp.wait_for_timeout(100)
+            ov_tip = overflow_info(mp)
+            check("layout.mobile.affiliate_overflow", "모바일 벤치마크·vidIQ 팁 위치에서 가로 스크롤 0", ov_tip["docScrollWidth"] <= 390 and not ov_tip["offenders"], f"scrollWidth={ov_tip['docScrollWidth']} / offenders={len(ov_tip['offenders'])}")
+            mp.evaluate("() => window.scrollTo(0, 0)"); mp.wait_for_timeout(100)
             mp.screenshot(path=os.path.join(PREVIEWS, "mobile_landing.png"))
             mp.locator("#result-card").scroll_into_view_if_needed(); mp.wait_for_timeout(120)
             mp.screenshot(path=os.path.join(PREVIEWS, "mobile_result.png"))
@@ -430,6 +456,7 @@ def main():
             cp.route("**/config.js", lambda route: route.fulfill(status=200, content_type="application/javascript", body=MOCK_PROMO_OFF))
             cp.goto(base, wait_until="load"); cp.wait_for_timeout(250)
             check("promo.toggle_off", "config.js promoCard.enabled=false → 추천 카드 hidden · data-slot-state off", cp.locator("#promo-slot").is_hidden() and cp.get_attribute("#promo-slot", "data-slot-state") == "off")
+            check("affiliate.toggle_off", "config.js affiliateCard.enabled=false → 에디터 팁 hidden · data-slot-state off", cp.locator("#affiliate-slot").is_hidden() and cp.get_attribute("#affiliate-slot", "data-slot-state") == "off" and cp.locator("#affiliate-tip").count() == 0)
             cctx.close()
 
             # ---------------- runtime ----------------

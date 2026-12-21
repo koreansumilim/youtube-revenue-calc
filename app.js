@@ -320,7 +320,7 @@
     ].join('\n');
   }
 
-  /* Recommended product card (English tool — no Coupang) */
+  /* Recommended product card (English tool — own product only) */
   function renderPromo() {
     var slot = document.getElementById('promo-slot');
     if (!slot) return;
@@ -337,6 +337,28 @@
           '<p class="promo-desc">' + esc(p.description || '') + '</p>' + bullets +
           (p.note ? '<p class="promo-note">' + esc(p.note) + '</p>' : '') +
           '<a class="btn btn-primary promo-cta" id="promo-cta" href="' + esc(p.url) + '" target="_blank" rel="' + esc(p.rel || 'noopener sponsored') + '">' + esc(p.ctaLabel || 'See details') + '</a>' +
+        '</aside>';
+    } else {
+      slot.hidden = true; slot.setAttribute('data-slot-state', 'off'); slot.innerHTML = '';
+    }
+  }
+
+  /* Editor's tip inset (vidIQ affiliate — tied to the RPM benchmark table) */
+  function renderAffiliate() {
+    var slot = document.getElementById('affiliate-slot');
+    if (!slot) return;
+    var a = CFG.affiliateCard || {};
+    if (a.enabled && a.url) {
+      slot.hidden = false;
+      slot.setAttribute('data-slot-state', 'active');
+      slot.innerHTML =
+        '<aside class="editor-tip" id="affiliate-tip" aria-label="Editor&#39;s tip">' +
+          '<p class="editor-tip-line">' +
+            (a.tag ? '<span class="editor-tip-tag">' + esc(a.tag) + '</span> ' : '') +
+            '<span class="editor-tip-text">' + esc(a.question || '') + ' ' + esc(a.text || '') + '</span> ' +
+            '<a class="editor-tip-link" id="affiliate-cta" href="' + esc(a.url) + '" target="_blank" rel="' + esc(a.rel || 'noopener sponsored') + '">' + esc(a.ctaLabel || 'Try vidIQ free →') + '</a>' +
+          '</p>' +
+          (a.note ? '<p class="editor-tip-note">' + esc(a.note) + '</p>' : '') +
         '</aside>';
     } else {
       slot.hidden = true; slot.setAttribute('data-slot-state', 'off'); slot.innerHTML = '';
@@ -368,6 +390,7 @@
     var linkBtn = $('#copy-link'); if (linkBtn) linkBtn.addEventListener('click', function () { copyText(location.href.split('#')[0] + location.search, 'Link copied.'); });
 
     renderPromo();
+    renderAffiliate();
     render();
   }
 
